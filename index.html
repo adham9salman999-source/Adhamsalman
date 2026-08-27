@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ADHAM | Personal Website</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            color: white;
+            background:
+                linear-gradient(rgba(0,0,0,.72), rgba(0,0,0,.82)),
+                url("background.jpg.png");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            overflow-x: hidden;
+        }
+
+        /* خلفية متحركة */
+        .particles {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: white;
+            border-radius: 50%;
+            opacity: .5;
+            animation: float 8s infinite linear;
+        }
+
+        .particle:nth-child(1) { left: 10%; animation-delay: 0s; }
+        .particle:nth-child(2) { left: 25%; animation-delay: 2s; }
+        .particle:nth-child(3) { left: 40%; animation-delay: 4s; }
+        .particle:nth-child(4) { left: 60%; animation-delay: 1s; }
+        .particle:nth-child(5) { left: 75%; animation-delay: 3s; }
+        .particle:nth-child(6) { left: 90%; animation-delay: 5s; }
+
+        @keyframes float {
+            from {
+                transform: translateY(110vh);
+            }
+
+            to {
+                transform: translateY(-20vh);
+            }
+        }
+
+        /* المحتوى */
+        .container {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 850px;
+            margin: auto;
+            padding: 40px 20px;
+        }
+
+        /* الهيدر */
+        .hero {
+            text-align: center;
+            padding: 35px 25px;
+            background: rgba(10,10,10,.72);
+            border: 1px solid rgba(255,255,255,.15);
+            border-radius: 30px;
+            backdrop-filter: blur(15px);
+            box-shadow: 0 20px 70px rgba(0,0,0,.6);
+            animation: appear 1s ease;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* الصورة */
+        .profile {
+            width: 190px;
+            height: 190px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid white;
+            box-shadow:
+                0 0 20px rgba(255,255,255,.4),
+                0 0 60px rgba(255,0,120,.25);
+            transition: .4s;
+        }
+
+        .profile:hover {
+            transform: scale(1.08) rotate(2deg);
+            box-shadow:
+                0 0 30px white,
+                0 0 80px rgba(255,0,120,.5);
+        }
+
+        /* الاسم */
+        h1 {
+            margin-top: 20px;
+            font-size: 55px;
+            letter-spacing: 4px;
+            text-shadow: 0 0 20px rgba(255,255,255,.35);
+        }
+
+        .username {
+            margin-top: 5px;
+            color: #aaa;
+            font-size: 18px;
+        }
+
+        .typing {
+            margin-top: 18px;
+            font-size: 22px;
+            color: #ddd;
+            min-height: 30px;
+        }
+
+        /* الأزرار */
+        .buttons {
+            margin-top: 25px;
+        }
+
+        .button {
+            display: block;
+            width: 100%;
+            max-width: 400px;
+            margin: 14px auto;
+            padding: 16px;
+            border-radius: 15px;
+            color: white;
+            text-decoration: none;
+            font-size: 20px;
+            font-weight: bold;
+            transition: .3s;
+            border: 1px solid rgba(255,255,255,.15);
+        }
+
+        .button:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(0,0,0,.45);
+        }
+
+        .instagram {
+            background: linear-gradient(
+                135deg,
+                #833ab4,
+                #fd1d1d,
+                #fcb045
+            );
+        }
+
+        .whatsapp {
+            background: #25D366;
+        }
+
+        .discord {
+            background: #5865F2;
+        }
+
+        /* الأقسام */
+        .section {
+            margin-top: 25px;
+            padding: 30px 25px;
+            text-align: center;
+            background: rgba(10,10,10,.68);
+            border: 1px solid rgba(255,255,255,.12);
+            border-radius: 25px;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 15px 50px rgba(0,0,0,.45);
+        }
+
+        .section h2 {
+            font-size: 30px;
+            margin-bottom: 20px;
+        }
+
+        .section p {
+            color: #ccc;
+            line-height: 1.8;
+            font-size: 18px;
+        }
+
+        /* المهارات */
+        .skills {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .skill {
+            padding: 10px 18px;
+            border-radius: 50px;
+            background: rgba(255,255,255,.08);
+            border: 1px solid rgba(255,255,255,.15);
+            color: #eee;
+            transition: .3s;
+        }
+
+        .skill:hover {
+            transform: translateY(-4px);
+            background: rgba(255,255,255,.16);
+        }
+
+        /* معلومات */
+        .info {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .info-box {
+            padding: 20px 10px;
+            border-radius: 18px;
+            background: rgba(255,255,255,.06);
+            border: 1px solid rgba(255,255,255,.1);
+        }
+
+        .info-box span {
+            display: block;
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .info-box small {
+            color: #aaa;
+        }
+
+        /* زر الرجوع */
+        .top {
+            display: inline-block;
+            margin-top: 20px;
+            color: white;
+            text-decoration: none;
+            padding: 10px 18px;
+            border-radius: 10px;
+            background: rgba(255,255,255,.08);
+        }
+
+        .top:hover {
+            background: rgba(255,255,255,.15);
+        }
+
+        /* الفوتر */
+        footer {
+            text-align: center;
+            color: #777;
+            padding: 30px 10px 10px;
+            font-size: 14px;
+        }
+
+        /* الموبايل */
+        @media (max-width: 600px) {
+
+            body {
+                background-attachment: scroll;
+            }
+
+            .container {
+                padding: 20px 12px;
+            }
+
+            .hero {
+                padding: 30px 18px;
+                border-radius: 25px;
+            }
+
+            .profile {
+                width: 150px;
+                height: 150px;
+            }
+
+            h1 {
+                font-size: 40px;
+                letter-spacing: 2px;
+            }
+
+            .username {
+                font-size: 16px;
+            }
+
+            .typing {
+                font-size: 18px;
+            }
+
+            .button {
+                font-size: 18px;
+            }
+
+            .section h2 {
+                font-size: 25px;
+            }
+
+            .info {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- الجزيئات المتحركة -->
+    <div class="particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <main class="container">
+
+        <!-- الصفحة الرئيسية -->
+        <section class="hero" id="home">
+
+            <img
+                src="me.jpg"
+                alt="Adham"
+                class="profile"
+            >
+
+            <h1>ADHAM</h1>
+
+            <div class="username">
+                @adh_amx11
+            </div>
+
+            <div class="typing" id="typing"></div>
+
+            <div class="buttons">
+
+                <a
+                    href="https://instagram.com/adh_amx11"
+                    class="button instagram"
+                    target="_blank"
+                >
+                    📸 Instagram
+                </a>
+
+                <a
+                    href="https://wa.me/2001154181114"
+                    class="button whatsapp"
+                    target="_blank"
+                >
+                    💬 تواصل معي على واتساب
+                </a>
+
+                <a
+                    href="#about"
+                    class="button discord"
+                >
+                    👤 تعرف عليّ
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- عني -->
+        <section class="section" id="about">
+
+            <h2>👋 عني</h2>
+
+            <p>
+                أهلاً بيكم في موقعي ❤️
+                <br>
+                دي صفحتي الشخصية، تقدروا تتواصلوا معايا
+                من خلال الروابط الموجودة فوق.
+            </p>
+
+        </section>
+
+        <!-- المهارات -->
+        <section class="section">
+
+            <h2>⚡ اهتمامتي</h2>
+
+            <div class="skills">
+
+                <div class="skill">🎮 Gaming</div>
+                <div class="skill">💻 Technology</div>
+                <div class="skill">🌐 Websites</div>
+                <div class="skill">🔥 Editing</div>
+                <div class="skill">🎧 Music</div>
+
+            </div>
+
+        </section>
+
+        <!-- معلومات -->
+        <section class="section">
+
+            <h2>📌 معلومات التواصل</h2>
+
+            <div class="info">
+
+                <div class="info-box">
+                    <span>📱</span>
+                    <small>01154181114</small>
+                </div>
+
+                <div class="info-box">
+                    <span>📸</span>
+                    <small>@adh_amx11</small>
+                </div>
+
+                <div class="info-box">
+                    <span>⚡</span>
+                    <small>ADHAM</small>
+                </div>
+
+            </div>
+
+        </section>
+
+        <div style="text-align:center;">
+            <a href="#home" class="top">
+                ⬆️ رجوع للأعلى
+            </a>
+        </div>
+
+        <footer>
+            © 2026 ADHAM • All Rights Reserved
+        </footer>
+
+    </main>
+
+    <script>
+        const text = "Welcome to my website 🔥";
+        const typing = document.getElementById("typing");
+
+        let index = 0;
+
+        function typeText() {
+            if (index < text.length) {
+                typing.textContent += text.charAt(index);
+                index++;
+                setTimeout(typeText, 80);
+            }
+        }
+
+        typeText();
+    </script>
+
+</body>
+</html>
